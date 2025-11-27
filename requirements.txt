@@ -2,3 +2,6 @@ flask
 scikit-learn
 pandas
 gunicorn
+sqlalchemy
+psycopg2-binary
+psycopg2

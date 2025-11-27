@@ -1,8 +1,12 @@
 from flask import Flask, request
 import pandas as pd
 import pickle
+from sqlalchemy import create_engine
 
 app = Flask(__name__)
+
+churro = "postgresql://my_postgress_9cou_user:sYtap9tRhJeVDFnxNL0pAEprkLraJ1mN@dpg-d4k3b87pm1nc73adcjhg-a.frankfurt-postgres.render.com/my_postgress_9cou"
+engine = create_engine(churro)
 
 with open("model.pkl", "rb") as f:
     read_rf = pickle.load(f)
@@ -25,6 +29,13 @@ def predict():
         return f"""<h1 style="color:red">Número coño...</h1>"""
     
     survived = """<h1 style="color:green">Sobrevivió Épicamente</h1>""" if read_rf.predict([[age, sex, clase]])[0] else """<h1 style="color:red">Murió Tragicamente</h1>"""
+
+    df = pd.DataFrame({"sex": [sex]
+                    , "age": [age]
+                    , "pclass": [clase]
+                    , "survived": "Sobrevivió Épicamente" if read_rf.predict([[age, sex, clase]])[0] else "Murió Tragicamente"})
+
+    df.to_sql("predicciones", con=engine, if_exists="append", index=None)
 
     return f"""Para la persona con {age}, sexo {sex} y clase {clase}, la predicción es de {survived}"""
 
