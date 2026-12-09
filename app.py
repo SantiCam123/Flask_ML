@@ -5,7 +5,7 @@ from sqlalchemy import create_engine
 
 app = Flask(__name__)
 
-churro = "postgresql://my_postgress_9cou_user:sYtap9tRhJeVDFnxNL0pAEprkLraJ1mN@dpg-d4k3b87pm1nc73adcjhg-a.frankfurt-postgres.render.com/my_postgress_9cou"
+churro = ""
 engine = create_engine(churro)
 
 with open("model.pkl", "rb") as f:
